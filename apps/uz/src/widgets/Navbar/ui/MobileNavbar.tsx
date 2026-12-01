@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { AppLink } from "@/shared/ui/AppLink";
@@ -16,6 +17,15 @@ import { ThemeSwitcher } from "@/shared/ui/ThemeSwitcher/ThemeSwitcher";
 
 export const MobileNavbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  // Same rule as the desktop logo: on the uz home it leaves for the site root.
+  const isHome = usePathname() === "/";
+
+  const logo = (
+    <span className="text-xl font-bold text-black dark:text-white/80">
+      <span className="text-green-700 uppercase">Kitobook</span>
+      <span className="text-amber-800">.com</span>
+    </span>
+  );
 
   return (
     <div className="lg:hidden">
@@ -28,11 +38,13 @@ export const MobileNavbar = () => {
         <SheetContent aria-describedby="Mobile menu" side="top" className="px-0 pb-6 ">
           <SheetHeader className="px-4">
             <SheetTitle>
-              <Link href="/">
-                <span className="text-xl font-bold text-black dark:text-white/80">
-                  <span className="text-green-700 uppercase">Barclay</span>
-                </span>
-              </Link>
+              {isHome ? (
+                <a href="/">{logo}</a>
+              ) : (
+                <Link href="/" onClick={() => setIsOpen(false)}>
+                  {logo}
+                </Link>
+              )}
             </SheetTitle>
           </SheetHeader>
           <div className="mt-4 text-xl grid gap-4 px-4">
