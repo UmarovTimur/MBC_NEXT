@@ -304,11 +304,14 @@ export function AudioPlayerBar({
           role="region"
           aria-label={`${resolved.bookName}, ${resolved.chapterName}`}
           className={cn(
-            "pointer-events-auto relative ml-auto border border-stone-200 bg-background/95 shadow-[0_0_32px_-4px_rgba(0,0,0,0.25)] backdrop-blur transition-[width,height,border-radius] duration-300 ease-out dark:border-white/10 dark:shadow-[0_0_32px_-4px_rgba(0,0,0,0.7)]",
+            "pointer-events-auto relative ml-auto border border-stone-200 shadow-[0_0_32px_-4px_rgba(0,0,0,0.25)] backdrop-blur transition-[width,height,border-radius,background-color] duration-300 ease-out dark:border-white/10 dark:shadow-[0_0_32px_-4px_rgba(0,0,0,0.7)]",
             // Explicit sizes both ways so they can be animated: a round icon button, then
             // the player row (h-15) plus the border. The circle is rounded-3xl (half of
             // size-12) rather than rounded-full, whose infinite radius can't ease into rounded-b-lg.
             expanded ? "h-[calc(3.75rem+2px)] w-[100cqw] rounded-t-none rounded-b-lg" : "size-12 rounded-3xl",
+            // The collapsed listen button is desktop-only (below lg it's ChapterAudioToggle), so
+            // the accent fill only ever shows on lg+.
+            expanded ? "bg-background/95" : "bg-accent text-accent-foreground",
             // Below lg there is no button to grow from: the player rises from the bottom instead.
             expanded && "max-lg:animate-in max-lg:slide-in-from-bottom-4 max-lg:fade-in",
           )}
@@ -328,7 +331,7 @@ export function AudioPlayerBar({
                   <Button
                     ref={primaryRef}
                     variant="ghost"
-                    className="size-full rounded-[inherit] duration-300 animate-in fade-in [&_svg]:size-6"
+                    className="size-full rounded-[inherit] duration-300 animate-in fade-in hover:bg-foreground/5 [&_svg]:size-6"
                     onClick={() => play(track)}
                     aria-label={`${t("audioListen")}: ${resolved.bookName}, ${resolved.chapterName}`}
                   >
